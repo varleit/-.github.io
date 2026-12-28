@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Точка Кофе — кофейня в центре</title>
+<style>
+  :root{
+    --espresso:#2b211c;
+    --cream:#f3ead7;
+    --caramel:#c98a4a;
+    --milk:#e8dcc8;
+    --accent:#8a5a3c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:var(--espresso);
+    color:var(--cream);
+    line-height:1.55;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(43,33,28,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(243,234,215,.12);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.5px;font-size:18px}
+  .logo span{color:var(--caramel)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a{font-size:14px;color:var(--milk);transition:color .2s}
+  nav a:hover{color:var(--caramel)}
+  .burger{display:none;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+
+  .hero{
+    height:86vh;min-height:480px;
+    background:
+      radial-gradient(1200px 500px at 80% 10%, rgba(201,138,74,.35), transparent 60%),
+      linear-gradient(160deg,#3a2c24 0%,#1f1712 70%);
+    display:flex;align-items:center;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><circle cx='20' cy='20' r='1.4' fill='%23c98a4a' opacity='.22'/><circle cx='70' cy='50' r='1.1' fill='%23f3ead7' opacity='.14'/><circle cx='120' cy='18' r='1.6' fill='%23c98a4a' opacity='.18'/><circle cx='40' cy='110' r='1.2' fill='%23f3ead7' opacity='.12'/><circle cx='100' cy='100' r='1.5' fill='%23c98a4a' opacity='.15'/></svg>");
+    background-size:220px 220px;opacity:.6;pointer-events:none;
+  }
+  .hero .inner{position:relative;z-index:2;max-width:640px}
+  .hero h1{font-size:clamp(34px,6vw,64px);line-height:1.12;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--caramel)}
+  .hero p{font-size:17px;color:var(--milk);max-width:520px;margin-bottom:28px}
+  .btn{
+    display:inline-block;background:var(--caramel);color:#231a14;
+    font-weight:600;padding:13px 26px;border-radius:6px;
+    transition:transform .15s,background .2s;
+  }
+  .btn:hover{transform:translateY(-2px);background:#d69a58}
+
+  section{padding:78px 0}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
+  .section-head h2{font-size:30px;letter-spacing:.3px}
+  .section-head .kicker{color:var(--caramel);font-size:13px;text-transform:uppercase;letter-spacing:2px}
+
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .card{
+    background:rgba(243,234,215,.06);
+    border:1px solid rgba(243,234,215,.12);
+    border-radius:10px;padding:22px;
+    transition:transform .2s,border-color .2s,background .2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(201,138,74,.55);background:rgba(201,138,74,.10)}
+  .card .name{font-weight:600;font-size:17px;margin-bottom:6px}
+  .card .desc{font-size:13px;color:var(--milk);margin-bottom:14px}
+  .card .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-weight:700;color:var(--caramel)}
+  .tag{font-size:11px;color:var(--milk);border:1px solid rgba(243,234,215,.25);padding:2px 8px;border-radius:20px}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about .visual{
+    height:340px;border-radius:14px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#5a4336,#2b211c);
+    border:1px solid rgba(243,234,215,.15);
+  }
+  .about .visual::before{
+    content:"☕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:110px;opacity:.35;
+  }
+  .about h3{font-size:22px;margin-bottom:14px}
+  .about p{color:var(--milk);font-size:15px;margin-bottom:14px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .pill{background:rgba(201,138,74,.16);border:1px solid rgba(201,138,74,.4);padding:7px 14px;border-radius:20px;font-size:13px}
+
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .info{border:1px solid rgba(243,234,215,.12);border-radius:10px;padding:24px;background:rgba(243,234,215,.04)}
+  .info h4{font-size:15px;margin-bottom:8px}
+  .info p{font-size:14px;color:var(--milk)}
+  .info .hours{margin-top:10px;font-size:13px;color:var(--caramel)}
+
+  footer{padding:34px 0;border-top:1px solid rgba(243,234,215,.12);text-align:center;font-size:13px;color:var(--milk)}
+
+  @media (max-width:760px){
+    nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(43,33,28,.97);flex-direction:column;padding:22px 20px;gap:14px;border-bottom:1px solid rgba(243,234,215,.15)}
+    nav ul.open{display:flex}
+    .burger{display:block}
+    .about{grid-template-columns:1fr;gap:36px}
+    .about .visual{height:240px}
+  }
+  @media (prefers-reduced-motion:reduce){*,:root{scroll-behavior:auto}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Точка <span>Кофе</span></a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#info">Как добраться</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="inner">
+        <h1>Варим кофе, <em>ради которого</em> стоит свернуть с главной улицы</h1>
+        <p>Маленькая кофейня на углу: зерно свежей обжарки, молоко из соседней фермы и тишина, в которой слышно, как оседает пенка.</p>
+        <a class="btn" href="#menu">Смотреть меню</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Меню</span>
+        <h2>Что мы готовим</h2>
+      </div>
+      <div class="menu">
+        <div class="card"><div class="name">Эспрессо</div><div class="desc">Двойной шот из зерна собственной обжарки, 36 г.</div><div class="row"><span class="tag">без молока</span><span class="price">180 ₽</span></div></div>
+        <div class="card"><div class="name">Капучино</div><div class="desc">Равновесие эспрессо и шёлкового молока, 180 мл.</div><div class="row"><span class="tag">классика</span><span class="price">240 ₽</span></div></div>
+        <div class="card"><div class="name">Флэт уайт</div><div class="desc">Двойной шот под тонким слоем микропены.</div><div class="row"><span class="tag">на молоке</span><span class="price">260 ₽</span></div></div>
+        <div class="card"><div class="name">Латте с халвой</div><div class="desc">Наш ответ осеннему вечеру: халва, кунжут, капля мёда.</div><div class="row"><span class="tag">фирменное</span><span class="price">310 ₽</span></div></div>
+        <div class="card"><div class="name">Фильтр-кофе</div><div class="desc">Чёрный, по капле, на ягодном зерне. Чашка 250 мл.</div><div class="row"><span class="tag">без молока</span><span class="price">200 ₽</span></div></div>
+        <div class="card"><div class="name">Какао с перцем</div><div class="desc">Тёмный шоколад и щепотка кайенского — согревает сразу.</div><div class="row"><span class="tag">не кофе</span><span class="price">230 ₽</span></div></div>
+        <div class="card"><div class="name">Круассан с миндалём</div><div class="desc">Печём сами к восьми утра. Лучше брать тёплым.</div><div class="row"><span class="tag">выпечка</span><span class="price">190 ₽</span></div></div>
+        <div class="card"><div class="name">Лимонный тарт</div><div class="desc">Кисло-сладкий, с обожжённой корочкой сверху.</div><div class="row"><span class="tag">десерт</span><span class="price">210 ₽</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <h3>Почему «Точка»</h3>
+          <p>Открылись в 2019-м в бывшей мастерской ключей — отсюда название и кирпичная стена, которую мы не стали штукатурить. Сначала варили кофе для соседей, потом для соседей соседей.</p>
+          <p>Зерно обжариваем сами раз в неделю, маленькими партиями по 8 кг. Молоко приезжает с фермы в сорока минутах езды — его не гомогенизируют, поэтому пенка получается плотной и сладкой.</p>
+          <div class="pills">
+            <span class="pill">свой обжарщик</span>
+            <span class="pill">без сиропов «с полки»</span>
+            <span class="pill">с собаками можно</span>
+            <span class="pill">розетки у каждого стола</span>
+          </div>
+        </div>
+        <div class="visual"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Как добраться</span>
+        <h2>Где мы и когда открыты</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info">
+          <h4>Адрес</h4>
+          <p>ул. Кузнечная, 14, угол с Малым переулком. Дверь с медной ручкой, вывески почти не видно — это специально.</p>
+        </div>
+        <div class="info">
+          <h4>Часы работы</h4>
+          <p class="hours">Пн–Пт: 07:30 – 20:00<br>Сб: 08:00 – 21:00<br>Вс: 09:00 – 18:00</p>
+        </div>
+        <div class="info">
+          <h4>Связь</h4>
+          <p>Заказ на вынос — по телефону или в сообщениях. Бронь столов не делаем: места есть почти всегда до полудня.</p>
+        </div>
+        <div class="info">
+          <h4>Оплата</h4>
+          <p>Карты, наличные, перевод по номеру телефона. Чаевые бариста — по желанию, отдельной строкой в чеке.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Точка Кофе · Кузнечная, 14 · варим с 2019 года</p>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById("burger");
+  const navList = document.getElementById("nav-list");
+  burger.addEventListener("click", () => navList.classList.toggle("open"));
+  navList.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => navList.classList.remove("open"))
+  );
+</script>
+
+</body>
+</html>
